@@ -7,10 +7,12 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test --workspace backend",
     "dev": "node --watch backend/src/server.js",
     "start": "node backend/src/server.js",
-    "postinstall": "node scripts/fix-expo-cmake.js"
+    "postinstall": "node scripts/fix-expo-cmake.js",
+    "lint": "npm run lint --workspace web",
+    "build": "npm run build --workspace web"
   },
   "keywords": [],
   "author": "",
