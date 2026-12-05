@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import { getFeedbacks } from '../services/feedbackService'
 import {
   getAllSupportTickets,
@@ -36,7 +36,30 @@ function AdminDashboard() {
   }
 
   useEffect(() => {
-    loadData()
+    let active = true
+
+    Promise.all([
+      getFeedbacks(1, 50),
+      getAllSupportTickets(),
+    ])
+      .then(([feedbackResult, ticketResult]) => {
+        if (active) {
+          setFeedbacks(feedbackResult.data || [])
+          setTickets(ticketResult || [])
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.response?.data?.message || 'Failed to load admin data.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleTicketUpdate = async (ticket) => {

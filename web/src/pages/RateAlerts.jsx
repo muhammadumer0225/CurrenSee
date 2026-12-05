@@ -32,11 +32,30 @@ function RateAlerts() {
   }
 
   useEffect(() => {
-    getCurrencies()
-      .then(setCurrencies)
-      .catch(() => setError('Unable to load currencies.'))
+    let active = true
 
-    loadAlerts()
+    Promise.all([getCurrencies(), getRateAlerts()])
+      .then(([currencyResult, alertResult]) => {
+        if (active) {
+          setCurrencies(currencyResult)
+          setAlerts(alertResult.data || [])
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(
+            err.response?.data?.message ||
+              'Unable to load currencies and alerts.',
+          )
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleCreate = async (event) => {

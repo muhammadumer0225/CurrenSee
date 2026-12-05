@@ -1,6 +1,6 @@
 
-import { useEffect, useState } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useState } from 'react'
+import { useAuth } from '../context/useAuth'
 import api from '../services/api'
 
 function Profile() {
@@ -17,10 +17,6 @@ const [passwordMessage, setPasswordMessage] = useState('')
 const [passwordError, setPasswordError] = useState('')
 const [passwordLoading, setPasswordLoading] = useState(false)
 
-  useEffect(() => {
-    setName(user?.name || '')
-    setEmail(user?.email || '')
-  }, [user])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -40,6 +36,8 @@ const [passwordLoading, setPasswordLoading] = useState(false)
       )
 
       setUser(response.data.user)
+      setName(response.data.user.name || '')
+      setEmail(response.data.user.email || '')
       setMessage(response.data.message)
     } catch (err) {
       setError(

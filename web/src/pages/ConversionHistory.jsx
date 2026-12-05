@@ -33,8 +33,30 @@ function ConversionHistory() {
   }
 
   useEffect(() => {
-    loadHistory(1)
-  }, [])
+    let active = true
+
+    getConversionHistory(1, pagination.limit)
+      .then((response) => {
+        if (active) {
+          setHistory(response.data)
+          setPagination(response.pagination)
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(
+            err.response?.data?.message || 'Unable to load conversion history.',
+          )
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [pagination.limit])
 
   const formatNumber = (value) =>
     new Intl.NumberFormat('en-US', {

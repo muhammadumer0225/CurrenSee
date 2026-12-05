@@ -26,7 +26,29 @@ function Notifications() {
   }
 
   useEffect(() => {
-    loadNotifications()
+    let active = true
+
+    getNotifications()
+      .then((result) => {
+        if (active) {
+          setNotifications(result.data || [])
+          setUnreadCount(result.pagination?.unreadCount || 0)
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(
+            err.response?.data?.message || 'Unable to load notifications.',
+          )
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleRead = async (id) => {

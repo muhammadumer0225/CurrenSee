@@ -1,26 +1,23 @@
-import { useEffect, useState, useRef  } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { verifyEmail, getProfile } from '../services/authService'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 function VerifyEmail() {
   const [searchParams] = useSearchParams()
   const { accessToken, setUser } = useAuth()
 
-  const [status, setStatus] = useState('verifying')
-  const [message, setMessage] = useState('Verifying your email...')
-  const hasVerified = useRef(false)
+  const token = searchParams.get('token')
+
+  const [status, setStatus] = useState(token ? 'verifying' : 'error')
+  const [message, setMessage] = useState(
+    token ? 'Verifying your email...' : 'Verification token is missing.',
+  )
 
   useEffect(() => {
-    if (hasVerified.current) return
-hasVerified.current = true
-    const token = searchParams.get('token')
+    if (!token) return
 
-    if (!token) {
-      setStatus('error')
-      setMessage('Verification token is missing.')
-      return
-    }
+    let active = true
 
     const verify = async () => {
       try {
@@ -28,22 +25,31 @@ hasVerified.current = true
 
         if (accessToken) {
           const profile = await getProfile(accessToken)
-          setUser(profile.user)
+
+          if (active) setUser(profile.user)
         }
 
-        setStatus('success')
-        setMessage('Your email has been verified successfully!')
+        if (active) {
+          setStatus('success')
+          setMessage('Your email has been verified successfully!')
+        }
       } catch (error) {
-        setStatus('error')
-        setMessage(
-          error.response?.data?.message ||
-            'Email verification failed. The link may be invalid or expired.',
-        )
+        if (active) {
+          setStatus('error')
+          setMessage(
+            error.response?.data?.message ||
+              'Email verification failed. The link may be invalid or expired.',
+          )
+        }
       }
     }
 
     verify()
-  }, [searchParams, accessToken, setUser])
+
+    return () => {
+      active = false
+    }
+  }, [token, accessToken, setUser])
 
   return (
     <main>

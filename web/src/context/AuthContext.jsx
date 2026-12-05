@@ -1,7 +1,5 @@
 
 import {
-  createContext,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -13,7 +11,8 @@ import {
   logout as logoutUser,
 } from '../services/authService'
 
-const AuthContext = createContext(null)
+import { AuthContext } from './AuthContextValue'
+
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -139,8 +138,4 @@ const handleSessionExpired = () => {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export const useAuth = () => {
-  return useContext(AuthContext)
 }

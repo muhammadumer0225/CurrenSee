@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import { sendAIMessage, getAIUsage } from '../services/aiService'
 
 function AIAssistant() {
@@ -23,7 +23,21 @@ function AIAssistant() {
   }
 
   useEffect(() => {
-    loadUsage()
+    let active = true
+
+    getAIUsage()
+      .then((response) => {
+        if (active) setUsage(response.usage)
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.response?.data?.message || 'Unable to load AI usage.')
+        }
+      })
+
+    return () => {
+      active = false
+    }
   }, [user])
 
   useEffect(() => {

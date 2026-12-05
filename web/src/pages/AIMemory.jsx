@@ -33,7 +33,27 @@ setEnabled(response.data.enabled)
   }
 
   useEffect(() => {
-    loadMemories()
+    let active = true
+
+    getAIMemories()
+      .then((response) => {
+        if (active) {
+          setMemories(response.data.memories || [])
+          setEnabled(response.data.enabled)
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.response?.data?.message || 'Unable to load AI memories.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleSave = async (event) => {

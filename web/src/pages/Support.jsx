@@ -23,7 +23,21 @@ function Support() {
   }
 
   useEffect(() => {
-    loadTickets()
+    let active = true
+
+    getMySupportTickets()
+      .then((result) => {
+        if (active) setTickets(result)
+      })
+      .catch(() => {
+        if (active) {
+          setError('Unable to load your support tickets.')
+        }
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const handleSubmit = async (event) => {

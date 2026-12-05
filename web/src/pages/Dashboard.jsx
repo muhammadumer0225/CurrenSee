@@ -1,5 +1,5 @@
 
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import EmailVerificationReminder from '../components/EmailVerificationReminder'
 import { Link, useLocation } from 'react-router-dom'
 
