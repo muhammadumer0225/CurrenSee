@@ -1,0 +1,775 @@
+/* Currency Converter */
+
+.currency-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #f4f7fb;
+  color: #172033;
+  box-sizing: border-box;
+}
+
+.currency-header {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.currency-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.currency-header p {
+  margin: 5px 0 0;
+  color: #64748b;
+}
+
+.currency-header a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.converter-card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.converter-card h2 {
+  margin-top: 0;
+}
+
+.converter-description {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.converter-card form {
+  margin-top: 25px;
+}
+
+.converter-card label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: 600;
+}
+
+.converter-card input,
+.converter-card select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: white;
+}
+
+.currency-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.swap-button {
+  margin-bottom: 1px;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.convert-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.convert-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.conversion-result {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 10px;
+  background: #eff6ff;
+  overflow-wrap: anywhere;
+}
+
+.conversion-result h2 {
+  color: #1d4ed8;
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.result-label,
+.exchange-rate,
+.provider-date {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.currency-error {
+  margin-top: 18px;
+  color: #dc2626;
+}
+
+.currency-footer {
+  max-width: 520px;
+  margin: 25px auto;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .currency-header {
+    margin-bottom: 30px;
+  }
+
+  .converter-card {
+    padding: 22px 16px;
+  }
+
+  .currency-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .swap-button {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* Historical Rates */
+
+.historical-card {
+  max-width: 850px;
+}
+
+.historical-card form {
+  margin-top: 20px;
+}
+
+.historical-card .currency-fields {
+  margin-bottom: 12px;
+}
+
+.historical-results {
+  margin-top: 30px;
+}
+
+.historical-results h3 {
+  margin-bottom: 5px;
+}
+
+.historical-chart {
+  width: 100%;
+  height: 350px;
+  margin-top: 20px;
+}
+
+.historical-count {
+  color: #64748b;
+  font-size: 14px;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .historical-chart {
+    height: 280px;
+  }
+}
+
+
+
+/* Conversion History */
+
+.history-card {
+  max-width: 1000px;
+}
+
+.history-table-wrapper {
+  width: 100%;
+  margin-top: 25px;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.history-table th,
+.history-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.history-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+.history-table td {
+  color: #334155;
+}
+
+.history-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.history-pagination p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.history-pagination button {
+  margin-left: 8px;
+  padding: 9px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.history-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .history-card {
+    padding: 22px 12px;
+  }
+
+  .history-table {
+    font-size: 12px;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 11px 8px;
+  }
+}
+
+
+/* Help Center */
+
+.help-card {
+  max-width: 750px;
+}
+
+.faq-section {
+  margin-top: 30px;
+}
+
+.faq-section h3 {
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border: none;
+  background: transparent;
+  color: #172033;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-question span:last-child {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.faq-answer {
+  margin: 0 0 16px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.help-contact {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.help-contact a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+/* Support Tickets */
+
+.support-card {
+  max-width: 750px;
+  margin-bottom: 25px;
+}
+
+.support-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.ticket-list {
+  margin-top: 25px;
+}
+
+.ticket-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ticket-item h3 {
+  margin-top: 0;
+}
+
+.ticket-item p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ticket-item small {
+  color: #64748b;
+}
+
+
+/* Admin Dashboard */
+.admin-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.admin-stat,
+.admin-item {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.admin-stat p {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.admin-section {
+  margin: 35px 0;
+}
+
+.admin-item p {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.admin-item small {
+  color: #64748b;
+}
+
+.admin-ticket-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.admin-ticket-controls select,
+.admin-ticket-controls textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.admin-ticket-controls button {
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+
+/* AI Assistant */
+
+.ai-chat-card,
+.ai-memory-card {
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+.ai-chat-heading,
+.ai-memory-list-heading,
+.ai-memory-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.ai-usage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 18px;
+  background: #eff6ff;
+  border-radius: 10px;
+  color: #1d4ed8;
+}
+
+.ai-usage strong {
+  font-size: 25px;
+}
+
+.ai-usage span {
+  font-size: 12px;
+}
+
+.ai-guest-note {
+  padding: 12px;
+  background: #eff6ff;
+  border-radius: 8px;
+  color: #1e40af;
+  font-size: 14px;
+}
+
+.ai-guest-note a {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ai-messages {
+  height: 420px;
+  overflow-y: auto;
+  padding: 18px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.ai-welcome {
+  text-align: center;
+  padding: 110px 10px;
+  color: #64748b;
+}
+
+.ai-welcome h3 {
+  color: #172033;
+}
+
+.ai-message {
+  max-width: 85%;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ai-message strong {
+  font-size: 13px;
+}
+
+.ai-message p {
+  margin-bottom: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.ai-user-message {
+  margin-left: auto;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.ai-assistant-message {
+  margin-right: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.ai-chat-form textarea,
+.ai-memory-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+  resize: vertical;
+}
+
+.ai-disclaimer {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* AI Memory */
+
+.ai-memory-toggle {
+  padding: 16px;
+  margin: 20px 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.ai-memory-toggle p {
+  margin-bottom: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.ai-memory-toggle button,
+.ai-memory-actions button,
+.ai-memory-list-heading button,
+.ai-memory-item button {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-memory-form label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+
+.ai-memory-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ai-memory-actions .convert-button {
+  width: auto;
+  margin-top: 12px;
+}
+
+.ai-memory-list {
+  margin-top: 15px;
+}
+
+.ai-memory-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ai-memory-item p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ai-memory-item div {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ai-memory-list-heading button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .ai-messages {
+    height: 350px;
+    padding: 12px;
+  }
+
+  .ai-message {
+    max-width: 95%;
+  }
+
+  .ai-memory-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+
+/* Currency Forecasting */
+
+.forecast-card {
+  max-width: 950px;
+}
+
+.forecast-results {
+  margin-top: 32px;
+}
+
+.forecast-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.forecast-heading span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.forecast-horizons {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+
+.forecast-horizons button {
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  cursor: pointer;
+}
+
+.forecast-horizons button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.forecast-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.forecast-model {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  min-width: 0;
+}
+
+.forecast-model h3 {
+  margin-top: 0;
+  color: #475569;
+}
+
+.forecast-model strong {
+  display: block;
+  font-size: 27px;
+  color: #1d4ed8;
+  overflow-wrap: anywhere;
+}
+
+.forecast-model span,
+.forecast-model small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.forecast-trend {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.forecast-trend.up {
+  color: #16a34a;
+}
+
+.forecast-trend.down {
+  color: #dc2626;
+}
+
+.forecast-trend.stable {
+  color: #64748b;
+}
+
+.forecast-chart-title {
+  margin-top: 35px;
+}
+
+.forecast-disclaimer {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .forecast-model-grid {
+    grid-template-columns: 1fr;
+  }
+}
